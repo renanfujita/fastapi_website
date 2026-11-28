@@ -9,7 +9,7 @@ class UsuarioRepositorio:
     async def buscar_usuario_por_email_senha(self, email: str, senha: str) ->  Usuario | None:
         with self.db.conectar() as conexao:
             cursor = conexao.cursor()
-            cursor.execute("Select id, nome, email FROM usuarios Where email = ? AND senha = ?",  (email, senha))
+            cursor.execute("SELECT id, nome, email FROM usuarios WHERE email = ? AND senha = ?",  (email, senha))
             linha = cursor.fetchone()
             if linha:
                 return Usuario(id_=linha[0], nome=linha[1], email=linha[2])
@@ -18,7 +18,7 @@ class UsuarioRepositorio:
     async def buscar_usuario_por_email (self, email: str) ->  Usuario | None:
         with self.db.conectar() as conexao:
             cursor = conexao.cursor()
-            cursor.execute("Select id, nome, email FROM usuarios Where email = ?",  (email, ))
+            cursor.execute("SELECT id, nome, email FROM usuarios WHERE email = ?",  (email, ))
             linha = cursor.fetchone()
             if linha:
                 return Usuario(id_=linha[0], nome=linha[1], email=linha[2])
@@ -28,7 +28,7 @@ class UsuarioRepositorio:
         with self.db.conectar() as conexao:
             cursor = conexao.cursor()
             cursor.execute(
-                "INSERT INTO usuarios (nome, email, senha) VALUES (?, ?, ?)", 
+                "INSERT INTO usuarios (nome, email, senha) VALUES (?,?,?)", 
                 (nome, email, senha)
             )
             usuario_id = cursor.lastrowid

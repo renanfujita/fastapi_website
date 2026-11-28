@@ -9,7 +9,7 @@ class ClienteRepositorio:
     async def listar_clientes(self) ->  list[Cliente]:
         with self.db.conectar() as conexao:
             cursor = conexao.cursor()
-            cursor.execute("Select id, nome, email, telefone FROM clientes")
+            cursor.execute("SELECT id, nome, email, telefone FROM clientes")
             linhas = cursor.fetchall()
             clientes = [
                 Cliente(id_=linha[0], nome=linha[1], email=linha[2], telefone=linha[3])
@@ -21,7 +21,7 @@ class ClienteRepositorio:
         with self.db.conectar() as conexao:
             cursor = conexao.cursor()
             cursor.execute(
-                "SELECT id, nome, email, telefone from clientes where id = ?", (client_id,)
+                "SELECT id, nome, email, telefone FROM clientes WHERE id = ?", (client_id,)
             )
             linha = cursor.fetchone()
             if linha:
@@ -33,7 +33,7 @@ class ClienteRepositorio:
         with self.db.conectar() as conexao:
             cursor = conexao.cursor()
             cursor.execute(
-                "INSERT INTO clientes (nome, email, telefone) VALUES (?, ?, ?)",
+                "INSERT INTO clientes (nome, email, telefone) VALUES (?,?,?)",
                 (cliente.nome, cliente.email, cliente.telefone)
             )
             conexao.commit()  # Confirma e salva a inserção no banco
@@ -52,7 +52,7 @@ class ClienteRepositorio:
         with self.db.conectar() as conexao: 
             cursor = conexao.cursor()
             cursor.execute(
-                "UPDATE clientes SET nome = ?, email = ?, telefone = ? where id = ?",
+                "UPDATE clientes SET nome = ?, email = ?, telefone = ? WHERE id = ?",
                 (cliente.nome, cliente.email, cliente.telefone, cliente_id)
             )
             conexao.commit()
@@ -64,7 +64,7 @@ class ClienteRepositorio:
         with self.db.conectar() as conexao: 
             cursor = conexao.cursor()
             cursor.execute(
-                "DELETE FROM clientes where id = ?", (cliente_id,)
+                "DELETE FROM clientes WHERE id = ?", (cliente_id,)
             )
             conexao.commit()
             return cursor.rowcount > 0 

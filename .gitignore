@@ -1,13 +1,25 @@
 # Python
+*/__pycache__/
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Environments
+# Ambientes e variáveis
 .venv/
 venv/
 ENV/
+.env
 
-# IDEs
+# Banco local e cache de testes
+*.db
+*.sqlite3
+.pytest_cache/
+
+# Arquivos auxiliares e IDEs
+arvore.txt
+estrutura.txt
+execucao-reset-db
+execucao-uvicorn
+reset_db.py
 .vscode/
 .idea/
